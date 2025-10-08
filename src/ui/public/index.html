@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Use Agent - Control Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .task-list {
+            margin-top: 20px;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .task-item.completed {
+            border-left-color: #28a745;
+        }
+
+        .task-item.failed {
+            border-left-color: #dc3545;
+        }
+
+        .task-item.running {
+            border-left-color: #ffc107;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .task-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .task-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .task-status.failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .task-status.running {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .task-description {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .task-meta {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .schedule-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-info {
+            flex: 1;
+        }
+
+        .schedule-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 6px 16px;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Computer Use Agent</h1>
+            <p class="subtitle">Powered by Claude 4.5 - Control your computer with AI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Execute Task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskInput">Task Description</label>
+                        <textarea id="taskInput" placeholder="e.g., Open Chrome and search for the weather in San Francisco" required></textarea>
+                    </div>
+                    <button type="submit" id="executeBtn">Execute Task</button>
+                </form>
+                <div id="taskStatus" class="status"></div>
+            </div>
+
+            <div class="card">
+                <h2>Schedule Task</h2>
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="scheduleTaskInput">Task Description</label>
+                        <textarea id="scheduleTaskInput" placeholder="e.g., Check emails and summarize" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cronInput">Cron Expression</label>
+                        <input type="text" id="cronInput" placeholder="e.g., 0 9 * * * (9 AM daily)" required>
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            Examples: "0 9 * * *" (9 AM daily), "*/30 * * * *" (every 30 min)
+                        </small>
+                    </div>
+                    <button type="submit">Schedule Task</button>
+                </form>
+                <div id="scheduleStatus" class="status"></div>
+            </div>
+
+            <div class="card full-width">
+                <h2>Task History</h2>
+                <div id="taskHistory">
+                    <div class="empty-state">No tasks executed yet</div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>Scheduled Tasks</h2>
+                <div id="scheduledTasks">
+                    <div class="empty-state">No scheduled tasks</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let taskHistory = [];
+        let scheduledTasks = [];
+
+        document.getElementById('taskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const taskInput = document.getElementById('taskInput');
+            const executeBtn = document.getElementById('executeBtn');
+            const statusDiv = document.getElementById('taskStatus');
+            
+            const task = taskInput.value.trim();
+            if (!task) return;
+
+            executeBtn.disabled = true;
+            executeBtn.innerHTML = '<span class="loading"></span> Executing...';
+            
+            showStatus(statusDiv, 'Executing task...', 'info');
+
+            try {
+                const response = await fetch('/api/task/execute', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showStatus(statusDiv, `Task completed: ${result.result || result.error}`, result.status === 'completed' ? 'success' : 'error');
+                    taskInput.value = '';
+                    loadTaskHistory();
+                } else {
+                    showStatus(statusDiv, `Error: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(statusDiv, `Error: ${error.message}`, 'error');
+            } finally {
+                executeBtn.disabled = false;
+                executeBtn.innerHTML = 'Execute Task';
+            }
+        });
+
+        document.getElementById('scheduleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const taskInput = document.getElementById('scheduleTaskInput');
+            const cronInput = document.getElementById('cronInput');
+            const statusDiv = document.getElementById('scheduleStatus');
+            
+            const task = taskInput.value.trim();
+            const cron = cronInput.value.trim();
+            
+            if (!task || !cron) return;
+
+            try {
+                const response = await fetch('/api/schedule/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task, cron })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showStatus(statusDiv, 'Task scheduled successfully!', 'success');
+                    taskInput.value = '';
+                    cronInput.value = '';
+                    loadScheduledTasks();
+                } else {
+                    showStatus(statusDiv, `Error: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(statusDiv, `Error: ${error.message}`, 'error');
+            }
+        });
+
+        async function loadTaskHistory() {
+            try {
+                const response = await fetch('/api/tasks/history');
+                const tasks = await response.json();
+                
+                const historyDiv = document.getElementById('taskHistory');
+                
+                if (tasks.length === 0) {
+                    historyDiv.innerHTML = '<div class="empty-state">No tasks executed yet</div>';
+                    return;
+                }
+
+                historyDiv.innerHTML = tasks.reverse().slice(0, 10).map(task => `
+                    <div class="task-item ${task.status}">
+                        <div class="task-header">
+                            <div class="task-description">${task.description}</div>
+                            <span class="task-status ${task.status}">${task.status}</span>
+                        </div>
+                        <div class="task-meta">
+                            ${task.result || task.error || 'Processing...'}
+                            ${task.completedAt ? `<br><small>Completed: ${new Date(task.completedAt).toLocaleString()}</small>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading task history:', error);
+            }
+        }
+
+        async function loadScheduledTasks() {
+            try {
+                const response = await fetch('/api/schedule/list');
+                const tasks = await response.json();
+                
+                const scheduledDiv = document.getElementById('scheduledTasks');
+                
+                if (tasks.length === 0) {
+                    scheduledDiv.innerHTML = '<div class="empty-state">No scheduled tasks</div>';
+                    return;
+                }
+
+                scheduledDiv.innerHTML = tasks.map(task => `
+                    <div class="schedule-item">
+                        <div class="schedule-info">
+                            <div class="task-description">${task.task.description}</div>
+                            <div class="task-meta">
+                                Schedule: ${task.schedule} | 
+                                Status: ${task.enabled ? 'Enabled' : 'Disabled'}
+                                ${task.lastRun ? `| Last run: ${new Date(task.lastRun).toLocaleString()}` : ''}
+                            </div>
+                        </div>
+                        <div class="schedule-actions">
+                            <button class="btn-small ${task.enabled ? 'btn-danger' : ''}" onclick="toggleSchedule('${task.id}', ${!task.enabled})">
+                                ${task.enabled ? 'Disable' : 'Enable'}
+                            </button>
+                            <button class="btn-small btn-danger" onclick="deleteSchedule('${task.id}')">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading scheduled tasks:', error);
+            }
+        }
+
+        async function toggleSchedule(id, enable) {
+            try {
+                await fetch(`/api/schedule/${id}/toggle`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enabled: enable })
+                });
+                loadScheduledTasks();
+            } catch (error) {
+                console.error('Error toggling schedule:', error);
+            }
+        }
+
+        async function deleteSchedule(id) {
+            if (!confirm('Are you sure you want to delete this scheduled task?')) return;
+            
+            try {
+                await fetch(`/api/schedule/${id}`, { method: 'DELETE' });
+                loadScheduledTasks();
+            } catch (error) {
+                console.error('Error deleting schedule:', error);
+            }
+        }
+
+        function showStatus(element, message, type) {
+            element.className = `status ${type}`;
+            element.textContent = message;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+
+        loadTaskHistory();
+        loadScheduledTasks();
+        setInterval(loadTaskHistory, 10000);
+        setInterval(loadScheduledTasks, 30000);
+    </script>
+</body>
+</html>

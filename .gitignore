@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.scheduled-tasks.json
+*.log
+.DS_Store
+screenshots/
+.cache/
+*.tsbuildinfo

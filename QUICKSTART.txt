@@ -1,0 +1,84 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║           COMPUTER USE AGENT - QUICK START                    ║
+║           Powered by Claude 4.5                               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🚀 GETTING STARTED IN 3 STEPS:
+
+1. Add Your API Key
+   ────────────────
+   Edit the .env file and add your Anthropic API key:
+   
+   ANTHROPIC_API_KEY=your_api_key_here
+   
+   Get your key at: https://console.anthropic.com/
+
+
+2. Build the Project
+   ─────────────────
+   Run this command:
+   
+   npm run build
+
+
+3. Try Your First Task
+   ───────────────────
+   Execute a simple task:
+   
+   npm run cli run "Take a screenshot of my desktop"
+   
+   Or start the web UI:
+   
+   npm run ui
+   
+   Then visit: http://localhost:3000
+
+───────────────────────────────────────────────────────────────
+
+📚 DOCUMENTATION:
+
+   • README.md      - Complete documentation
+   • SETUP.md       - Detailed setup guide
+   • EXAMPLES.md    - 50+ example tasks
+   • PROJECT_SUMMARY.md - Technical overview
+
+───────────────────────────────────────────────────────────────
+
+💡 EXAMPLE TASKS:
+
+   CLI Examples:
+   
+   npm run cli run "Open Chrome and search for weather"
+   npm run cli run "List all files in my Downloads folder"
+   npm run cli schedule "Check emails" "0 9 * * *"
+   npm run cli interactive
+
+   Web UI:
+   
+   npm run ui
+   # Then open http://localhost:3000
+
+───────────────────────────────────────────────────────────────
+
+⚙️ AVAILABLE COMMANDS:
+
+   npm run cli run <task>           - Execute a task
+   npm run cli schedule <task> <cron> - Schedule recurring task
+   npm run cli list-schedules       - View scheduled tasks
+   npm run cli interactive          - Interactive mode
+   npm run cli config --show        - Show configuration
+   npm run ui                       - Start web interface
+
+───────────────────────────────────────────────────────────────
+
+🔒 SECURITY NOTE:
+
+   This agent has direct access to your computer with NO sandbox.
+   Only run tasks you understand and trust!
+
+───────────────────────────────────────────────────────────────
+
+✨ You're all set! Add your API key to get started.
+

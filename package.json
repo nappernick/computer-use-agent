@@ -1,0 +1,48 @@
+{
+  "name": "computer-use-agent",
+  "version": "1.0.0",
+  "description": "Local computer use agent powered by Claude 4.5 with CLI and UI",
+  "main": "dist/index.js",
+  "bin": {
+    "computer-agent": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "mkdir -p dist/ui/public && cp -r src/ui/public/* dist/ui/public/",
+    "start": "npm run build && node dist/cli/index.js",
+    "cli": "npm run build && node dist/cli/index.js",
+    "ui": "npm run build && node dist/ui/server.js",
+    "dev:cli": "ts-node src/cli/index.ts",
+    "dev:ui": "nodemon --exec ts-node src/ui/server.ts",
+    "watch": "tsc --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "claude",
+    "ai",
+    "automation",
+    "computer-use",
+    "agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.7.0",
+    "@types/node-cron": "^3.0.11",
+    "@types/screenshot-desktop": "^1.15.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "commander": "^14.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "inquirer": "^12.9.6",
+    "node-cron": "^4.2.1",
+    "screenshot-desktop": "^1.15.2",
+    "sharp": "^0.34.4"
+  }
+}
